@@ -1,0 +1,37 @@
+# math_driver
+# 🧮 Math Driver
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+An adaptive **math execution driver** for Python that automatically selects
+the fastest underlying backend (pure Python, NumPy, NumExpr, Numba, mpmath)
+for each mathematical operation — based on your *actual* data, not on guesses.
+
+The driver benchmarks candidate implementations at runtime, caches the winner
+for each data shape, and re-evaluates when the workload changes.
+
+---
+
+## ✨ Features
+
+- **Automatic backend selection** — picks the fastest implementation per
+  operation and data signature (scalar / small array / large array / dtype).
+- **Adaptive caching** — the winning backend is memoized per operation and
+  data shape, so repeated calls incur zero benchmarking overhead.
+- **Pluggable architecture** — register your own backends for any operation
+  in a single call: `driver.register("my_op", [Backend(...), Backend(...)])`.
+- **Graceful degradation** — optional dependencies (`numexpr`, `numba`,
+  `mpmath`) are detected at import time; missing ones are simply skipped.
+- **High-precision fallback** — via `mpmath` when arbitrary precision matters.
+- **Transparent diagnostics** — a one-line `[driver]` log shows which backend
+  won and the timing of every candidate.
+
+---
+
+## 📦 Installation
+
+```bash
+git clone https://github.com/<your-username>/math-driver.git
+cd math-driver
+pip install -r requirements.txt
